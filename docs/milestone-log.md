@@ -380,4 +380,12 @@ Planned work belongs in the learning roadmap.
 - Added output block for `gateway_settings` to root outputs.tf pointed at
   the component module's gateway instance's settings output.
 - Ran terraform's fmt, validate, and plan to verify.
-- Applied plan and captured current gatway_id in PowerShell's $gatewayIdBefore variable.
+- Applied plan and captured current gatway_id in PowerShell's 
+  $gatewayIdBefore variable.
+- Added second module block to root's main.tf called "processor".
+- Added two more output blocks to root's output.tf for `processor_id` and 
+  `processor_settings` pulling from module.processor for values.
+- Ran terraform's fmt, init, validate, and plan to validate.
+  - init was run to pick up the source for the added module
+- Applied changes and compared gateway_id to $gatewayIdBefore to validate
+  it did not change.

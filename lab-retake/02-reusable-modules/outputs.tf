@@ -9,3 +9,15 @@ output "gateway_settings" {
 
   value = module.gateway.settings
 }
+
+output "processor_id" {
+  description = "Generated ID of the processor component."
+
+  value = module.processor.id
+}
+
+output "processor_settings" {
+  description = "Settings for the processor component."
+
+  value = module.processor.settings
+}
