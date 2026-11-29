@@ -389,3 +389,16 @@ Planned work belongs in the learning roadmap.
   - init was run to pick up the source for the added module
 - Applied changes and compared gateway_id to $gatewayIdBefore to validate
   it did not change.
+### Stage 3 - Connect modules through their interfaces
+- Added a new variable to variables.tf called `upstream_id`.
+- Added a new input `upstream_id` to the component module's terraform_data
+  block pointing at `var.upstream_id`.
+- A added the new input attribute to the module calls in root's main.tf.
+  - In module block "gateway", set `upstream_id = null` as the top component.
+  - In module block "processor", set `upstream_id = module.gateway.id` as the
+    dependent component.
+- Ran fmt, validate, and plan to validate changes, verifying 2 changes.
+- Ran apply to save the changes and validate
+  - Neither module's ids changed.
+  - Module gateway had a null upstream_id.
+  - Module processor had the gateway module's id as it's upstream_id.

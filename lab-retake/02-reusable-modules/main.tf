@@ -4,6 +4,7 @@ module "gateway" {
   component_name = "parcel-practice-gateway"
   instance_size  = "small"
   replicas       = 2
+  upstream_id    = null
 }
 
 module "processor" {
@@ -12,4 +13,5 @@ module "processor" {
   component_name = "parcel-practice-processor"
   instance_size  = "medium"
   replicas       = 3
+  upstream_id    = module.gateway.id
 }

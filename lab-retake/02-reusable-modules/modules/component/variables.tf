@@ -25,3 +25,10 @@ variable "replicas" {
     error_message = "replicas attribute set to ${var.replicas}, but must be a whole number in the range 1 to 5."
   }
 }
+
+variable "upstream_id" {
+  description = "Id of an upstream component, use to infer depencency."
+
+  type    = string
+  default = null
+}
