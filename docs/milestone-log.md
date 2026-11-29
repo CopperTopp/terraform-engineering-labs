@@ -408,5 +408,24 @@ Planned work belongs in the learning roadmap.
   - Using new upstream_id, pointed gateway's upstream_id at processor,
     making gateway and processor depend on each other to validate
     circular dependency failure is captured correctly.
-
-  
+### Stage 4 - Move an existing resource into a module
+- Added legacy.tf to the root module.
+- Added resource block terraform_data with label "scheduler" to legacy.tf.
+- Added output blocks to root's outputs.tf
+  - scheduler_id pointed to scheduler resource's id
+  - scheduler_settings pointed to scheduler resource's output.
+- Ran fmt, validate, and plan to ensure only an Add of 1.
+- Ran apply.
+- Captured created scheduler id in $schedulerIdBefore for later comparison.
+- After creation and confirmation, commented out scheduler resource block.
+- Added module "scheduler" to root module's main.tf with same settings as
+  the resource block created.
+- Updated the root's outputs.tf two scheduler output blocks to the module
+  address.
+- Create moved.tf in the root module.
+- Add moved block from `terraform_data.scheduler` to 
+  `module.scheduler.terraform_data.this`.
+- Ran fmt, init, validate, and plan to verify the move and update to outputs.
+- Ran apply to save the state.
+- Compared the resource id before the move to the module's id after the move
+  to verify it was unchanged.

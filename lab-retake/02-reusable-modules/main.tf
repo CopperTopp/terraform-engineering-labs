@@ -15,3 +15,12 @@ module "processor" {
   replicas       = 3
   upstream_id    = module.gateway.id
 }
+
+module "scheduler" {
+  source = "./modules/component"
+
+  component_name = "parcel-practice-scheduler"
+  instance_size  = "small"
+  replicas       = 1
+  upstream_id    = null
+}

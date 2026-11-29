@@ -21,3 +21,15 @@ output "processor_settings" {
 
   value = module.processor.settings
 }
+
+output "scheduler_id" {
+  description = "Generated ID of the scheduler component."
+
+  value = module.scheduler.id
+}
+
+output "scheduler_settings" {
+  description = "Settings for the scheduler component."
+
+  value = module.scheduler.settings
+}
