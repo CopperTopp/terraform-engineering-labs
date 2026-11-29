@@ -402,3 +402,11 @@ Planned work belongs in the learning roadmap.
   - Neither module's ids changed.
   - Module gateway had a null upstream_id.
   - Module processor had the gateway module's id as it's upstream_id.
+- Test validation with dependent modules.
+  - Set incorrect `instance_size` on dependent module's block to detect 
+    variable block's validations were caught in module.
+  - Using new upstream_id, pointed gateway's upstream_id at processor,
+    making gateway and processor depend on each other to validate
+    circular dependency failure is captured correctly.
+
+  
