@@ -7,10 +7,10 @@ module "gateway" {
   upstream_id    = null
 }
 
-module "processor" {
+module "worker" {
   source = "./modules/component"
 
-  component_name = "parcel-practice-processor"
+  component_name = "parcel-practice-worker"
   instance_size  = "medium"
   replicas       = 3
   upstream_id    = module.gateway.id
@@ -22,5 +22,5 @@ module "scheduler" {
   component_name = "parcel-practice-scheduler"
   instance_size  = "small"
   replicas       = 1
-  upstream_id    = null
+  upstream_id    = module.worker.id
 }

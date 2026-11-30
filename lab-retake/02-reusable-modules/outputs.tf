@@ -10,16 +10,16 @@ output "gateway_settings" {
   value = module.gateway.settings
 }
 
-output "processor_id" {
-  description = "Generated ID of the processor component."
+output "worker_id" {
+  description = "Generated ID of the worker component."
 
-  value = module.processor.id
+  value = module.worker.id
 }
 
-output "processor_settings" {
-  description = "Settings for the processor component."
+output "worker_settings" {
+  description = "Settings for the worker component."
 
-  value = module.processor.settings
+  value = module.worker.settings
 }
 
 output "scheduler_id" {
@@ -32,4 +32,14 @@ output "scheduler_settings" {
   description = "Settings for the scheduler component."
 
   value = module.scheduler.settings
+}
+
+output "component_inventory" {
+  description = "List of components and their settings."
+
+  value = {
+    gateway   = module.gateway.inventory
+    worker    = module.worker.inventory
+    scheduler = module.scheduler.inventory
+  }
 }

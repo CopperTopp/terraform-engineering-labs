@@ -429,3 +429,59 @@ Planned work belongs in the learning roadmap.
 - Ran apply to save the state.
 - Compared the resource id before the move to the module's id after the move
   to verify it was unchanged.
+### Stage 5 - Independent module exercise
+- Customer Change Request Requirements
+  - Rename component `processor` to `worker` 
+    - Update name of `processor` to `parcel-practice-worker`.
+    - Preserve the `processor` id with a move.
+    - `worker` settings
+      - instance_size = "medium"
+      - replicas = 3
+      - upstream_id = gateway id
+    - Update root output blocks
+      - `processor_id` to `worker_id`
+      - `processor_settings` to `worker_settings`
+  - Make component `worker` an upstream of `scheduler`.
+    - `scheduler` settings
+      - upstream_id = worker id
+  - Provide one consolidated inventory for automation.
+    - Add root output 'component_inventory' type map)object).
+      - Inventory Keys
+        - "gateway"
+        - "worker"
+        - "scheduler"
+      - Inventory Values
+        - id
+        - name
+        - instance_size
+        - replicas
+        - upstream_id
+- Implementation
+  - Captured existing ids for later comparison.
+    - gateway            - a046f251-8a5d-658b-3e63-8ac619c8cdf4
+    - worker (processor) - 4e043ad3-f3a2-0d2d-f641-7653fa663708
+    - scheduler          - 72a30acc-7309-64c9-f83f-7b80be688499
+  - Renamed component module
+    - Change label from `processor` to `worker`.
+    - Change name attribute to "parcel-practice-worker".
+  - Renamed output blocks
+    - Change `processor_id` to `worker_id` with value `module.worker.id`.
+    - Change `processor_settings` to `worker_settings` with value
+      `module.worker.settings`.
+  - In root's moved.tf, added moved block from 
+    `module.processor.terraform_data.this` to
+    `module.worker.terraform_data.this`.
+  - Changed upstream_id for "scheduler" module to `module.worker.id`.
+  - Added new output block to component module's output.tf called `inventory`.
+    - Set value to a map of
+      - id = terraform_data.this.id
+      - name = terraform_data.this.output.name
+      - instance_size = terraform_data.this.output.instance_size
+      - replicas = terraform_data.this.output.replicas
+      - upstream_id = terraform_data.this.output.upstream_id
+  - Added new output block to root's output.tf for `component_inventory`.
+    - Set value to map of
+      - gateway = module.gateway.inventory
+      - worker = module.worker.inventory
+      - scheduler = module.scheduler.inventory
+  - Ran fmt, validate, and plan to validate changes.
