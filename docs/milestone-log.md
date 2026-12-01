@@ -485,3 +485,30 @@ Planned work belongs in the learning roadmap.
       - worker = module.worker.inventory
       - scheduler = module.scheduler.inventory
   - Ran fmt, validate, and plan to validate changes.
+### Stage 6 - Provider requirements, configuration, and aliases
+- Examined code snippets defining version requirements of root and child modules,
+  discussing which version would be selected, or if they end in failure for 
+  version mismatch.
+- Discussed providers and how to apply and use an alias to select a provider.
+  - With the AWS provider, this allowed setting Region tied to an alias.
+    - By setting an alias on alternate provider configurations, they can be
+      explicitly passed to the child as the default name.
+      - Say 'aws' is the default provider, and then an alias is 'west' for Region
+        us-west-2.
+      - In the module block, set `providers = { aws = aws.west }`
+      - Now, provider 'west' replaces 'aws' inside the child.
+      - This lets the child module use the same calls to use 'aws' as the provider
+        name, but now it's pointed to the 'west' aliased provider.
+- Created folder lab02-retake\provider-practice
+- Created versions.tf with required_provider for 'aws' at version `~> 6.0`.
+- Created providers.tf to define 2 'aws' profiles, default and alias backup.
+- Created modules/network/versions.tf with required_provider for 'aws' at version
+  `>= 6.0.0`.
+- Ran terraform init, fmt, validate, and providers to initialize and validate the
+  providers.
+- To examine an alias on the child's side, added `configuration_aliases = [aws.destination]`
+  to the child's versions.tf 'aws' required_providers.
+- Ran terraform validate to verify that it failed, missing aws.destination on being set.
+- Added or update provider argument to each root module call in main.tf with
+  `providers = {aws.destination = aws|aws.backup}`, setting aws or aws.backup bhased
+  on previous setting.
